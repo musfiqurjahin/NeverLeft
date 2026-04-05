@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>PackTrip</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="./assets/css/.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <div class="toast" id="toast"></div>
+
+    <!-- ═══ SCREEN 1: START ═══ -->
+    <div class="screen active" id="screen-start">
+        <div class="start-wrap" id="start-card">
+
+            <div class="start-left">
+                <div class="sl-logo-row">
+                    <div class="sl-logo">✈</div>
+                    <div class="sl-name">NeverLeft</div>
+                </div>
+                <div class="sl-mid">
+                    <div class="sl-headline">Pack smart.<br />Travel light.</div>
+                    <div class="sl-sub">Build your packing checklist in seconds. Progress saves automatically across
+                        every session.</div>
+                    <div class="sl-pills">
+                        <span class="pill">✓ Auto-save</span>
+                        <span class="pill">✓ Offline ready</span>
+                        <span class="pill">✓ Multi-trip</span>
+                    </div>
+                </div>
+                <div class="sl-foot">No account · Data stays on your device</div>
+            </div>
+
+            <div class="start-right">
+                <div class="sr-head">
+                    <div class="sr-head-logo">✈</div>
+                    <div>
+                        <div class="sr-head-title">Plan your trip</div>
+                        <div class="sr-head-sub">Enter route to start packing</div>
+                    </div>
+                </div>
+                <div class="sr-body">
+                    <div class="resume-strip" id="r-strip" style="display:none">
+                        <div class="rs-dot"></div>
+                        <div class="rs-txt">Last trip<strong id="r-label">—</strong></div>
+                        <button class="rs-btn" onclick="resumeTrip()">Resume →</button>
+                    </div>
+                    <div class="row2">
+                        <div class="f"><label>From</label><input type="text" id="inp-from" placeholder="Naogaon"
+                                maxlength="40" autocomplete="off" /></div>
+                        <div class="f"><label>To</label><input type="text" id="inp-dest" placeholder="Dhaka"
+                                maxlength="40" autocomplete="off" /></div>
+                    </div>
+                    <div class="f"><label>Travel Date</label><input type="date" id="inp-date" /></div>
+                    <button class="btn-go" onclick="startTrip()">✈&nbsp; Let's Pack</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ═══ SCREEN 2: APP ═══ -->
+    <div class="screen" id="screen-app">
+        <div class="app-shell">
+
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+
+                <!-- brand (desktop) -->
+                <div class="sb-brand">
+                    <div class="sb-logo">✈</div>
+                    <div class="sb-name">NeverLeft</div>
+                </div>
+
+                <!-- trip info -->
+                <div class="sb-trip">
+                    <div class="sb-eyebrow">Current trip</div>
+                    <div class="sb-route">
+                        <span id="d-from">—</span>
+                        <span class="sb-sep">→</span>
+                        <span id="d-dest">—</span>
+                    </div>
+                    <div class="sb-date" id="d-date">—</div>
+                </div>
+
+                <!-- progress (desktop sidebar) -->
+                <div class="sb-prog">
+                    <div class="sp-top">
+                        <span class="sp-lbl">Progress</span>
+                        <span class="sp-cnt"><em id="n-done">0</em>/<span id="n-tot">0</span></span>
+                    </div>
+                    <div class="track">
+                        <div class="bar" id="p-bar"></div>
+                    </div>
+                    <div class="sp-msg" id="p-msg"></div>
+                </div>
+
+                <!-- actions -->
+                <div class="sb-actions">
+                    <button class="sb-btn" onclick="goBack()">Change trip</button>
+                    <button class="sb-btn rd" onclick="newTrip()">New trip</button>
+                </div>
+
+            </div>
+
+            <!-- MAIN -->
+            <div class="main">
+
+                <!-- mobile progress strip -->
+                <div class="prog-mobile">
+                    <div class="pm-bar-wrap">
+                        <div class="pm-bar" id="pm-bar"></div>
+                    </div>
+                    <span class="pm-cnt"><em id="pm-done">0</em>/<span id="pm-tot">0</span></span>
+                </div>
+
+                <!-- add input (fixed top) -->
+                <div class="add-area">
+                    <div class="add-row">
+                        <input class="add-inp" id="add-inp" type="text" placeholder="Add item to pack…" maxlength="100"
+                            autocomplete="off" />
+                        <button class="btn-add" onclick="addTask()">+</button>
+                    </div>
+                </div>
+
+                <!-- scrollable task list -->
+                <div class="task-scroll" id="task-list"></div>
+
+                <!-- footer (fixed bottom) -->
+                <div class="foot">
+                    <button class="fbtn rd" onclick="clearDone()">🗑 Clear packed</button>
+                    <span class="saved-lbl" id="s-lbl"></span>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="./assets/js/.js"></script>
+</body>
+
+</html>
